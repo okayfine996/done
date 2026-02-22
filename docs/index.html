@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Done — Work Report Assistant</title>
+    <style>
+        :root {
+            --primary: #3A7AFE;
+            --accent: #7C5CFF;
+            --bg: #F7F8FA;
+            --card: #FFFFFF;
+            --text: #1A1A2E;
+            --text-secondary: #6B7280;
+            --border: #E8EBF0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+        .app-icon {
+            width: 88px;
+            height: 88px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #fff;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(58, 122, 254, 0.25);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px 24px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .link-card .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .link-card .icon.blue { background: #EBF3FF; }
+        .link-card .icon.purple { background: #F3EDFF; }
+
+        .link-card .info { text-align: left; }
+        .link-card .title { font-weight: 600; font-size: 16px; }
+        .link-card .desc { color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
+
+        .link-card .arrow {
+            margin-left: auto;
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        .footer {
+            margin-top: 48px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0F0F1A;
+                --card: #1A1A2E;
+                --text: #E8E8F0;
+                --text-secondary: #9CA3AF;
+                --border: #2D2D44;
+            }
+            .link-card .icon.blue { background: #1a2744; }
+            .link-card .icon.purple { background: #241a44; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-icon">✓</div>
+        <h1>Done</h1>
+        <p class="tagline" id="tagline-en">Record your work, effortlessly.</p>
+
+        <div class="links">
+            <a href="support.html" class="link-card">
+                <div class="icon blue">💬</div>
+                <div class="info">
+                    <div class="title" id="support-title">Support</div>
+                    <div class="desc" id="support-desc">FAQ, features, and contact</div>
+                </div>
+                <span class="arrow">›</span>
+            </a>
+            <a href="privacy.html" class="link-card">
+                <div class="icon purple">🔒</div>
+                <div class="info">
+                    <div class="title" id="privacy-title">Privacy Policy</div>
+                    <div class="desc" id="privacy-desc">How we protect your data</div>
+                </div>
+                <span class="arrow">›</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Done Team</p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const userLang = navigator.language || navigator.userLanguage;
+            if (userLang.startsWith('zh')) {
+                document.getElementById('tagline-en').textContent = '轻松记录，高效产出。';
+                document.getElementById('support-title').textContent = '帮助与支持';
+                document.getElementById('support-desc').textContent = '常见问题、功能介绍与联系方式';
+                document.getElementById('privacy-title').textContent = '隐私政策';
+                document.getElementById('privacy-desc').textContent = '我们如何保护您的数据';
+                document.querySelector('.footer p').textContent = '© 2026 今日算数团队';
+            }
+        })();
+    </script>
+</body>
+</html>

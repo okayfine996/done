@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Done</title>
+    <style>
+        :root {
+            --primary: #3A7AFE;
+            --accent: #7C5CFF;
+            --bg: #F7F8FA;
+            --card: #FFFFFF;
+            --text: #1A1A2E;
+            --text-secondary: #6B7280;
+            --border: #E8EBF0;
+            --success: #34C759;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .lang-btn {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .app-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .app-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .app-header .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            padding: 32px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .contact-card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .contact-card a {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+
+        .contact-card a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .section {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 .icon { font-size: 20px; }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+        }
+
+        .faq-item:last-child { border-bottom: none; }
+
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text);
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .faq-item summary::-webkit-details-marker { display: none; }
+
+        .faq-item summary::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 300;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+
+        .faq-item[open] summary::after {
+            content: '−';
+        }
+
+        .faq-item .answer {
+            padding-top: 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .feature-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .feature-card .emoji { font-size: 28px; margin-bottom: 8px; }
+        .feature-card .title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+        .feature-card .desc { color: var(--text-secondary); font-size: 12px; }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+        .info-row .label { color: var(--text-secondary); }
+        .info-row .value { font-weight: 500; }
+
+        .footer {
+            text-align: center;
+            padding: 32px 0;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .hidden { display: none; }
+
+        @media (max-width: 480px) {
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0F0F1A;
+                --card: #1A1A2E;
+                --text: #E8E8F0;
+                --text-secondary: #9CA3AF;
+                --border: #2D2D44;
+            }
+            .feature-card { background: #12121f; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="switchLang('en')">English</button>
+            <button class="lang-btn" onclick="switchLang('zh')">中文</button>
+        </div>
+
+        <div class="app-header">
+            <div class="app-icon">✓</div>
+            <div id="en-title">
+                <h1>Support Center</h1>
+                <p class="subtitle">Done — Work Report Assistant</p>
+            </div>
+            <div id="zh-title" class="hidden">
+                <h1>帮助与支持</h1>
+                <p class="subtitle">今日算数 — 工作报告助手</p>
+            </div>
+        </div>
+
+        <!-- English -->
+        <div id="en-content">
+            <div class="contact-card">
+                <h2>Need Help?</h2>
+                <p>We're here to help. Send us an email and we'll get back to you as soon as possible.</p>
+                <a href="mailto:litesky@foxmail.com">litesky@foxmail.com</a>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">✨</span> What Done Can Do</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="emoji">📝</div>
+                        <div class="title">Daily Reports</div>
+                        <div class="desc">Record your work with text or voice input</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">🤖</div>
+                        <div class="title">AI Formatting</div>
+                        <div class="desc">Smart structuring with SMART methodology</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">📊</div>
+                        <div class="title">Period Reports</div>
+                        <div class="desc">Auto-generate weekly, monthly, quarterly reports</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">☁️</div>
+                        <div class="title">iCloud Sync</div>
+                        <div class="desc">Keep data in sync across your Apple devices</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">🎤</div>
+                        <div class="title">Voice Input</div>
+                        <div class="desc">Dictate your reports hands-free</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">📤</div>
+                        <div class="title">Export & Share</div>
+                        <div class="desc">Share reports as text or Markdown</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">❓</span> Frequently Asked Questions</h2>
+
+                <details class="faq-item">
+                    <summary>Is Done free to use?</summary>
+                    <div class="answer">Yes, Done is completely free to download and use. The core features — recording daily reports, browsing history, editing, and exporting — are all free. AI-powered features require your own OpenRouter API key, which you obtain and pay for separately through OpenRouter.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Do I need an account to use Done?</summary>
+                    <div class="answer">No. Done does not require any account registration or login. You can start using it immediately after download. If you want to sync data across devices, Done uses your existing Apple ID through iCloud — no additional account needed.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I set up AI features?</summary>
+                    <div class="answer">Go to Settings → AI Configuration, and enter your OpenRouter API key. You can get an API key from <a href="https://openrouter.ai" target="_blank">openrouter.ai</a>. Once configured, you can use AI to format daily reports and generate period summaries. AI features are entirely optional.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is my data private and secure?</summary>
+                    <div class="answer">Absolutely. Done stores all data locally on your device using Apple's SwiftData framework. We do not operate any servers and have no way to access your data. If you enable iCloud sync, data is stored in your personal iCloud Private Database — only you can access it. API keys are stored in the iOS Keychain and never leave your device. See our <a href="privacy.html">Privacy Policy</a> for full details.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I use Done offline?</summary>
+                    <div class="answer">Yes. All core features work completely offline — you can create, edit, and browse daily reports without an internet connection. Only AI-powered features (report formatting and generation) require an internet connection. When you're back online, iCloud will sync any changes automatically if enabled.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How does iCloud sync work?</summary>
+                    <div class="answer">When enabled (Settings → iCloud Sync), Done syncs your data across all your Apple devices signed into the same Apple ID. It uses Apple's CloudKit Private Database, meaning your data is encrypted and only accessible by you. You can disable sync at any time — your data will remain on each device locally.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I export my reports?</summary>
+                    <div class="answer">Yes. You can export any daily report or period report as plain text. Simply open the report and use the share/export button. The content is copied to your clipboard or shared via the iOS share sheet.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>I accidentally deleted a report. Can I recover it?</summary>
+                    <div class="answer">Yes. Deleted daily reports are moved to the Trash (Settings → Trash) and retained for 30 days. You can restore them within that period. After 30 days, they are permanently removed.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What iOS version is required?</summary>
+                    <div class="answer">Done requires iOS 17.0 or later. It supports both iPhone and iPad.</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I delete all my data?</summary>
+                    <div class="answer">You can delete all data from within the app (Settings → Delete All Data). Alternatively, uninstalling the app removes all local data. To remove iCloud data, go to your device's Settings → Apple ID → iCloud → Manage Storage and remove Done's data.</div>
+                </details>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">ℹ️</span> App Information</h2>
+                <div class="info-row">
+                    <span class="label">App Name</span>
+                    <span class="value">Done</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Developer</span>
+                    <span class="value">Done Team</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Platform</span>
+                    <span class="value">iOS 17.0+</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Languages</span>
+                    <span class="value">English, 简体中文</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Price</span>
+                    <span class="value">Free</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Contact</span>
+                    <span class="value"><a href="mailto:litesky@foxmail.com" style="color: var(--primary); text-decoration: none;">litesky@foxmail.com</a></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chinese -->
+        <div id="zh-content" class="hidden">
+            <div class="contact-card">
+                <h2>需要帮助？</h2>
+                <p>我们随时为您提供帮助。发送邮件给我们，我们会尽快回复。</p>
+                <a href="mailto:litesky@foxmail.com">litesky@foxmail.com</a>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">✨</span> 今日算数的功能</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="emoji">📝</div>
+                        <div class="title">工作日报</div>
+                        <div class="desc">文字或语音快速记录工作内容</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">🤖</div>
+                        <div class="title">AI 智能格式化</div>
+                        <div class="desc">SMART 方法论自动结构化</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">📊</div>
+                        <div class="title">周期报告</div>
+                        <div class="desc">自动生成周报、月报、季报</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">☁️</div>
+                        <div class="title">iCloud 同步</div>
+                        <div class="desc">Apple 设备间数据无缝同步</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">🎤</div>
+                        <div class="title">语音输入</div>
+                        <div class="desc">解放双手，语音记录日报</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="emoji">📤</div>
+                        <div class="title">导出分享</div>
+                        <div class="desc">报告导出为文本或 Markdown</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">❓</span> 常见问题</h2>
+
+                <details class="faq-item">
+                    <summary>今日算数是免费的吗？</summary>
+                    <div class="answer">是的，今日算数完全免费下载和使用。核心功能——记录日报、浏览历史、编辑和导出——全部免费。AI 功能需要您自己的 OpenRouter API 密钥，您需要在 OpenRouter 平台单独获取和付费。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>需要注册账户吗？</summary>
+                    <div class="answer">不需要。今日算数无需注册或登录，下载后即可立即使用。如果您想在多设备间同步数据，应用通过 iCloud 使用您现有的 Apple ID——无需额外账户。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>如何设置 AI 功能？</summary>
+                    <div class="answer">进入 设置 → AI 配置，输入您的 OpenRouter API 密钥。您可以在 <a href="https://openrouter.ai" target="_blank">openrouter.ai</a> 获取 API 密钥。配置后即可使用 AI 格式化日报和生成周期报告。AI 功能完全可选，不影响核心使用。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>我的数据安全吗？</summary>
+                    <div class="answer">绝对安全。今日算数使用 Apple SwiftData 框架将所有数据存储在您的设备本地。我们不运营任何服务器，也无法访问您的数据。启用 iCloud 同步后，数据存储在您个人的 iCloud 私有数据库中——仅您本人可访问。API 密钥存储在 iOS Keychain 中，绝不离开您的设备。详情请查看我们的<a href="privacy.html">隐私政策</a>。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>可以离线使用吗？</summary>
+                    <div class="answer">可以。所有核心功能完全支持离线使用——无需网络即可创建、编辑和浏览日报。仅 AI 功能（报告格式化和生成）需要网络连接。恢复网络后，如果启用了 iCloud，数据会自动同步。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>iCloud 同步如何工作？</summary>
+                    <div class="answer">启用后（设置 → iCloud 同步），今日算数会在所有登录同一 Apple ID 的 Apple 设备间同步数据。使用 Apple CloudKit 私有数据库，数据加密且仅您本人可访问。您可以随时关闭同步——数据将保留在各设备本地。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>可以导出报告吗？</summary>
+                    <div class="answer">可以。您可以将任何日报或周期报告导出为纯文本。打开报告后使用分享/导出按钮即可将内容复制到剪贴板或通过 iOS 分享菜单发送。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>误删了报告怎么办？</summary>
+                    <div class="answer">已删除的日报会移入回收站（设置 → 回收站），保留 30 天。您可以在此期间恢复。30 天后将永久删除。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>需要什么 iOS 版本？</summary>
+                    <div class="answer">今日算数需要 iOS 17.0 或更高版本，同时支持 iPhone 和 iPad。</div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>如何删除所有数据？</summary>
+                    <div class="answer">您可以在应用内删除所有数据（设置 → 删除所有数据）。也可以直接卸载应用来移除所有本地数据。要删除 iCloud 数据，请前往设备的 设置 → Apple ID → iCloud → 管理储存空间，移除今日算数的数据。</div>
+                </details>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">ℹ️</span> 应用信息</h2>
+                <div class="info-row">
+                    <span class="label">应用名称</span>
+                    <span class="value">今日算数 (Done)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">开发者</span>
+                    <span class="value">今日算数团队</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">平台</span>
+                    <span class="value">iOS 17.0+</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">语言</span>
+                    <span class="value">English, 简体中文</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">价格</span>
+                    <span class="value">免费</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">联系方式</span>
+                    <span class="value"><a href="mailto:litesky@foxmail.com" style="color: var(--primary); text-decoration: none;">litesky@foxmail.com</a></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p id="en-footer"><a href="privacy.html">Privacy Policy</a> · © 2026 Done Team</p>
+            <p id="zh-footer" class="hidden"><a href="privacy.html">隐私政策</a> · © 2026 今日算数团队</p>
+        </div>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const enEls = ['en-title', 'en-content', 'en-footer'];
+            const zhEls = ['zh-title', 'zh-content', 'zh-footer'];
+
+            enEls.forEach(id => document.getElementById(id).classList.toggle('hidden', lang !== 'en'));
+            zhEls.forEach(id => document.getElementById(id).classList.toggle('hidden', lang !== 'zh'));
+
+            document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+        }
+
+        (function() {
+            const userLang = navigator.language || navigator.userLanguage;
+            if (userLang.startsWith('zh')) switchLang('zh');
+        })();
+    </script>
+</body>
+</html>
